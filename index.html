@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
@@ -7,523 +7,1243 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Camper Leveler">
     <title>Camper Leveler — Multi-Cuneo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --bg: #090d16;
-            --card: #111827;
-            --card-2: #0b101b;
-            --border: #1e293b;
-            --border-light: #334155;
-            --text: #f8fafc;
-            --muted: #94a3b8;
-            --sky: #38bdf8;
-            --sky-dark: #0284c7;
-            --emerald: #34d399;
-            --amber: #fbbf24;
-            --rose: #fb7185;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
+        /* Impostazioni base, tema scuro e safe-area */
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
-            max-width: 440px;
-            margin: 0 auto;
-            padding: 16px;
-            padding-top: calc(16px + env(safe-area-inset-top));
-            padding-bottom: calc(24px + env(safe-area-inset-bottom));
-            user-select: none;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #090d16;
+            color: #f8fafc;
             -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: none;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
         }
 
-        .hidden {
-            display: none !important;
-        }
-
-        /* Header */
-        .header-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 12px;
-        }
-
-        .brand-title {
-            font-size: 19px;
-            font-weight: 800;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .brand-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: var(--sky);
-            display: inline-block;
-        }
-
-        .brand-sub {
-            font-size: 12px;
-            color: var(--muted);
-            margin-top: 2px;
-        }
-
-        .icon-btn {
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
-            background: #1e293b;
-            border: 1px solid var(--border-light);
-            color: #e2e8f0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            font-size: 18px;
-        }
-
-        .icon-btn:active {
-            transform: scale(0.96);
-        }
-
-        /* Status Banner */
-        .status-banner {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            margin-bottom: 12px;
-        }
-
-        .status-banner.ok {
-            background: rgba(16, 185, 129, 0.12);
-            border-color: rgba(52, 211, 153, 0.45);
-        }
-
-        .status-banner.warn {
-            background: rgba(245, 158, 11, 0.12);
-            border-color: rgba(251, 191, 36, 0.45);
-        }
-
-        .status-banner.err {
-            background: rgba(244, 63, 94, 0.14);
-            border-color: rgba(251, 113, 133, 0.5);
-        }
-
-        .status-left {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .status-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 12px;
-            background: #1e293b;
-            color: var(--muted);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 800;
-            font-size: 17px;
-            flex-shrink: 0;
-        }
-
-        .status-title {
-            font-size: 14px;
-            font-weight: 800;
-        }
-
-        .status-sub {
-            font-size: 12px;
-            color: var(--muted);
-            margin-top: 2px;
-        }
-
-        .status-right {
-            text-align: right;
-            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-            font-size: 12px;
-            color: var(--muted);
-            line-height: 1.45;
-        }
-
-        .status-right span {
-            color: var(--text);
-            font-weight: 700;
-        }
-
-        /* Buttons */
-        .btn-primary {
-            width: 100%;
-            padding: 14px 16px;
-            border-radius: 16px;
-            border: none;
-            background: var(--sky);
-            color: #06101d;
-            font-weight: 800;
-            font-size: 14px;
-            cursor: pointer;
-            margin-bottom: 12px;
-        }
-
-        .btn-primary:active {
-            background: var(--sky-dark);
-            color: #fff;
-        }
-
-        .btn-locked {
-            width: 100%;
-            padding: 14px 16px;
-            border-radius: 16px;
-            border: none;
-            background: var(--emerald);
-            color: #052016;
-            font-weight: 800;
-            font-size: 14px;
-            cursor: pointer;
-            margin-bottom: 10px;
-        }
-
-        .btn-secondary {
-            padding: 12px 14px;
-            border-radius: 14px;
-            border: 1px solid var(--border-light);
-            background: #1e293b;
-            color: var(--text);
-            font-weight: 700;
-            font-size: 12px;
-            cursor: pointer;
-        }
-
-        .btn-ghost {
-            padding: 12px 10px;
-            border-radius: 14px;
-            border: 1px solid var(--border);
-            background: var(--card-2);
-            color: var(--muted);
-            font-weight: 600;
-            font-size: 12px;
-            cursor: pointer;
-        }
-
-        .row-3 {
-            display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: 8px;
-            margin-bottom: 12px;
-        }
-
-        /* Camper + Wheels Box */
-        .camper-box {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 24px;
-            padding: 16px;
-            margin-bottom: 12px;
-        }
-
-        .front-tag-wrap {
-            text-align: center;
-            margin-bottom: 14px;
-        }
-
-        .front-tag {
-            display: inline-block;
-            background: #1e293b;
-            border: 1px solid var(--border-light);
-            color: #cbd5e1;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            padding: 5px 12px;
-            border-radius: 999px;
-        }
-
-        .wheels-grid {
-            position: relative;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-            align-items: center;
-        }
-
-        .camper-silhouette {
-            position: absolute;
-            left: 52px;
-            right: 52px;
-            top: 8px;
-            bottom: 8px;
-            border: 2px solid rgba(100, 116, 139, 0.35);
-            background: rgba(30, 41, 59, 0.25);
-            border-radius: 28px;
-            pointer-events: none;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            padding: 10px 0;
-        }
-
-        .windshield {
-            width: 68%;
-            height: 16px;
-            border-top: 2px solid rgba(148, 163, 184, 0.35);
-            border-left: 2px solid rgba(148, 163, 184, 0.35);
-            border-right: 2px solid rgba(148, 163, 184, 0.35);
-            border-radius: 10px 10px 0 0;
-        }
-
-        .bubble-ring {
-            position: relative;
-            width: 88px;
-            height: 88px;
-            border-radius: 50%;
-            border: 2px solid rgba(100, 116, 139, 0.55);
-            background: rgba(9, 13, 22, 0.88);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .bubble-cross-h {
-            position: absolute;
-            width: 100%;
-            height: 1px;
-            background: #1e293b;
-        }
-
-        .bubble-cross-v {
-            position: absolute;
-            height: 100%;
-            width: 1px;
-            background: #1e293b;
-        }
-
-        .bubble-target {
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            border: 1px solid rgba(52, 211, 153, 0.45);
-            background: rgba(52, 211, 153, 0.08);
-        }
-
-        .bubble-dot {
-            position: absolute;
-            width: 15px;
-            height: 15px;
-            border-radius: 50%;
-            background: var(--sky);
+        /* Animazione fluida per la bolla centrale */
+        #bubble-dot {
             transition: transform 0.12s ease-out, background-color 0.25s ease;
         }
 
-        .rear-bumper {
-            width: 60%;
-            height: 5px;
-            border-radius: 999px;
-            background: rgba(100, 116, 139, 0.4);
+        /* Stile slider personalizzato per modalità simulazione */
+        input[type=range] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
         }
 
-        .wheel-card {
-            position: relative;
-            z-index: 2;
-            background: rgba(9, 13, 22, 0.94);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 12px;
-        }
-
-        .wheel-card.align-right {
-            text-align: right;
-        }
-
-        .wheel-card.max-wheel {
-            border-color: var(--sky);
-            box-shadow: 0 0 0 1px var(--sky);
-        }
-
-        .wheel-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 4px;
-            margin-bottom: 4px;
-        }
-
-        .wheel-name {
-            font-size: 11px;
-            font-weight: 700;
-            text-transform: uppercase;
-            color: var(--muted);
-        }
-
-        .wheel-badges {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .max-tag {
-            font-size: 9px;
-            font-weight: 800;
-            padding: 2px 5px;
-            border-radius: 5px;
-            background: rgba(56, 189, 248, 0.18);
-            color: #7dd3fc;
-            border: 1px solid rgba(56, 189, 248, 0.4);
-        }
-
-        .dot-ind {
-            width: 9px;
-            height: 9px;
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 22px;
+            width: 22px;
             border-radius: 50%;
-            background: #475569;
-            display: inline-block;
+            background: #38bdf8;
+            cursor: pointer;
+            margin-top: -8px;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
         }
 
-        .wheel-cm {
-            font-size: 22px;
-            font-weight: 800;
-            color: #fff;
-        }
-
-        .wheel-cm span {
-            font-size: 12px;
-            color: var(--muted);
-            font-weight: 500;
-        }
-
-        .wheel-step {
-            display: inline-block;
-            margin-top: 6px;
-            font-size: 11px;
-            font-weight: 700;
-            padding: 3px 8px;
-            border-radius: 7px;
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
             background: #1e293b;
-            color: #cbd5e1;
-        }
-
-        .wheel-res {
-            margin-top: 4px;
-            font-size: 10px;
-            font-family: ui-monospace, monospace;
-            color: var(--muted);
-        }
-
-        .phone-note {
-            text-align: center;
-            font-size: 11px;
-            color: #64748b;
-            margin-top: 12px;
-        }
-
-        /* Guidance Panel */
-        .guidance-box {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 14px;
-            margin-bottom: 12px;
-        }
-
-        .guidance-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            margin-bottom: 10px;
-        }
-
-        .guidance-label {
-            font-size: 11px;
-            font-weight: 800;
-            text-transform: uppercase;
-            color: var(--muted);
-        }
-
-        .slope-pill {
-            font-size: 11px;
-            font-weight: 700;
-            padding: 3px 10px;
             border-radius: 999px;
-            background: rgba(52, 211, 153, 0.15);
-            color: var(--emerald);
-            border: 1px solid rgba(52, 211, 153, 0.35);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between max-w-md mx-auto px-4 py-4 select-none">
+
+    <!-- Intestazione & Stato Generale -->
+    <header class="space-y-3">
+        <div class="flex items-center justify-between">
+            <div>
+                <h1 class="text-lg font-extrabold tracking-tight text-white flex items-center gap-2">
+                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+                    Camper Leveler
+                </h1>
+                <p id="header-subtitle" class="text-xs text-slate-400">Cunei: Thule ×2 · Fiamma ×2</p>
+            </div>
+            <button id="btn-settings" class="p-2.5 rounded-xl bg-slate-800/90 border border-slate-700/70 text-slate-300 active:scale-95 transition" aria-label="Impostazioni veicolo e cunei">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Banner Stato Bolla -->
+        <div id="status-banner" class="rounded-2xl p-3.5 bg-slate-900/90 border border-slate-800 flex items-center justify-between transition-colors duration-300">
+            <div class="flex items-center gap-3">
+                <div id="status-icon" class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-slate-400 font-bold text-lg">
+                    •
+                </div>
+                <div>
+                    <div id="status-title" class="text-sm font-bold text-slate-200">Sensori in attesa</div>
+                    <div id="status-subtitle" class="text-xs text-slate-400">Premi "Avvia Sensori" o usa Test</div>
+                </div>
+            </div>
+            <div class="text-right font-mono">
+                <div class="text-xs text-slate-400">Beccheggio: <span id="readout-pitch" class="text-slate-100 font-semibold">0.0°</span></div>
+                <div class="text-xs text-slate-400">Rollio: <span id="readout-roll" class="text-slate-100 font-semibold">0.0°</span></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Pulsante Attivazione Sensori (necessario su iOS/Safari, innocuo su Android) -->
+    <div id="sensor-cta-box" class="my-3">
+        <button id="btn-start-sensors" class="w-full py-3.5 px-4 rounded-2xl bg-sky-500 hover:bg-sky-400 active:scale-[0.99] text-slate-950 font-bold text-sm shadow-lg shadow-sky-500/20 flex items-center justify-center gap-2 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+            </svg>
+            Avvia Sensori Smartphone
+        </button>
+    </div>
+
+    <!-- Vista Principale: Sagoma Camper + 4 Ruote + Guida Pratica -->
+    <main class="my-auto py-2 space-y-3">
+        <div class="relative bg-slate-900/70 border border-slate-800/90 rounded-3xl p-4 shadow-2xl">
+
+            <!-- Etichetta Direzione Muso -->
+            <div class="text-center mb-3">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-800/90 text-[11px] font-semibold tracking-wider uppercase text-slate-300 border border-slate-700/60">
+                    ▲ Muso Camper (Cabina)
+                </span>
+            </div>
+
+            <!-- Griglia 2x2 Ruote + Sagoma Centrale -->
+            <div class="relative grid grid-cols-2 gap-x-4 gap-y-5 items-center">
+
+                <!-- Sagoma Stilizzata Camper Sullo Sfondo -->
+                <div class="pointer-events-none absolute inset-x-14 inset-y-2 rounded-[2rem] border-2 border-slate-700/60 bg-slate-800/30 flex flex-col items-center justify-between py-3">
+                    <!-- Parabrezza -->
+                    <div class="w-3/4 h-5 rounded-t-xl border-t-2 border-x-2 border-slate-600/50 bg-slate-700/20"></div>
+
+                    <!-- Livella a Bolla Circolare Centrale -->
+                    <div class="relative w-24 h-24 rounded-full border-2 border-slate-600/70 bg-slate-950/80 flex items-center justify-center shadow-inner">
+                        <!-- Croce di riferimento -->
+                        <div class="absolute w-full h-[1px] bg-slate-800"></div>
+                        <div class="absolute h-full w-[1px] bg-slate-800"></div>
+                        <!-- Cerchio centrale di tolleranza (IN BOLLA) -->
+                        <div class="w-8 h-8 rounded-full border border-emerald-500/40 bg-emerald-500/5"></div>
+                        <!-- Bolla mobile -->
+                        <div id="bubble-dot" class="absolute w-4 h-4 rounded-full bg-sky-400 shadow-md shadow-sky-400/50"></div>
+                    </div>
+
+                    <!-- Paraurti posteriore -->
+                    <div class="w-2/3 h-1.5 rounded-full bg-slate-700/50"></div>
+                </div>
+
+                <!-- ANTERIORE SINISTRA (FL) -->
+                <div id="card-fl" class="relative z-10 rounded-2xl p-3 bg-slate-950/90 border border-slate-800 transition-all">
+                    <div class="flex items-center justify-between gap-1 mb-1">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Ant. Sx</span>
+                        <div class="flex items-center gap-1.5">
+                            <span id="max-tag-fl" class="hidden text-[9px] font-extrabold uppercase tracking-wide px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/40">MAX</span>
+                            <span id="badge-fl" class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+                        </div>
+                    </div>
+                    <div id="cm-fl" class="text-2xl font-extrabold text-white tracking-tight">0,0 <span class="text-xs font-medium text-slate-400">cm</span></div>
+                    <div id="step-fl" class="mt-1.5 inline-block text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-800 text-slate-300">
+                        A terra
+                    </div>
+                    <div id="res-fl" class="hidden mt-1 text-[10px] font-mono text-slate-400"></div>
+                </div>
+
+                <!-- ANTERIORE DESTRA (FR) -->
+                <div id="card-fr" class="relative z-10 rounded-2xl p-3 bg-slate-950/90 border border-slate-800 text-right transition-all">
+                    <div class="flex items-center justify-between gap-1 mb-1">
+                        <div class="flex items-center gap-1.5">
+                            <span id="badge-fr" class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+                            <span id="max-tag-fr" class="hidden text-[9px] font-extrabold uppercase tracking-wide px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/40">MAX</span>
+                        </div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Ant. Dx</span>
+                    </div>
+                    <div id="cm-fr" class="text-2xl font-extrabold text-white tracking-tight">0,0 <span class="text-xs font-medium text-slate-400">cm</span></div>
+                    <div id="step-fr" class="mt-1.5 inline-block text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-800 text-slate-300">
+                        A terra
+                    </div>
+                    <div id="res-fr" class="hidden mt-1 text-[10px] font-mono text-slate-400"></div>
+                </div>
+
+                <!-- POSTERIORE SINISTRA (RL) -->
+                <div id="card-rl" class="relative z-10 rounded-2xl p-3 bg-slate-950/90 border border-slate-800 transition-all">
+                    <div class="flex items-center justify-between gap-1 mb-1">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Post. Sx</span>
+                        <div class="flex items-center gap-1.5">
+                            <span id="max-tag-rl" class="hidden text-[9px] font-extrabold uppercase tracking-wide px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/40">MAX</span>
+                            <span id="badge-rl" class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+                        </div>
+                    </div>
+                    <div id="cm-rl" class="text-2xl font-extrabold text-white tracking-tight">0,0 <span class="text-xs font-medium text-slate-400">cm</span></div>
+                    <div id="step-rl" class="mt-1.5 inline-block text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-800 text-slate-300">
+                        A terra
+                    </div>
+                    <div id="res-rl" class="hidden mt-1 text-[10px] font-mono text-slate-400"></div>
+                </div>
+
+                <!-- POSTERIORE DESTRA (RR) -->
+                <div id="card-rr" class="relative z-10 rounded-2xl p-3 bg-slate-950/90 border border-slate-800 text-right transition-all">
+                    <div class="flex items-center justify-between gap-1 mb-1">
+                        <div class="flex items-center gap-1.5">
+                            <span id="badge-rr" class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+                            <span id="max-tag-rr" class="hidden text-[9px] font-extrabold uppercase tracking-wide px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/40">MAX</span>
+                        </div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Post. Dx</span>
+                    </div>
+                    <div id="cm-rr" class="text-2xl font-extrabold text-white tracking-tight">0,0 <span class="text-xs font-medium text-slate-400">cm</span></div>
+                    <div id="step-rr" class="mt-1.5 inline-block text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-800 text-slate-300">
+                        A terra
+                    </div>
+                    <div id="res-rr" class="hidden mt-1 text-[10px] font-mono text-slate-400"></div>
+                </div>
+
+            </div>
+
+            <!-- Nota orientamento telefono -->
+            <p class="text-center text-[11px] text-slate-500 mt-3">
+                Appoggia lo smartphone di piatto con il lato superiore rivolto verso il muso.
+            </p>
+        </div>
+
+        <!-- Pannello Guida Pratica Cunei & Pendenza -->
+        <section id="guidance-panel" class="rounded-3xl bg-slate-900/75 border border-slate-800/90 p-3.5 space-y-2.5 shadow-xl">
+            <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Guida Pratica Cunei</span>
+                <span id="slope-type-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                    In bolla
+                </span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+                <div class="rounded-xl bg-slate-950/80 border border-slate-800/80 px-3 py-2">
+                    <div class="text-[10px] uppercase tracking-wider text-slate-400">Delta Trasversale (Sx/Dx)</div>
+                    <div id="delta-lateral" class="text-sm font-bold font-mono text-slate-100 mt-0.5">0,0 cm</div>
+                </div>
+                <div class="rounded-xl bg-slate-950/80 border border-slate-800/80 px-3 py-2">
+                    <div class="text-[10px] uppercase tracking-wider text-slate-400">Delta Longitudinale (Ant/Post)</div>
+                    <div id="delta-longitudinal" class="text-sm font-bold font-mono text-slate-100 mt-0.5">0,0 cm</div>
+                </div>
+            </div>
+
+            <div id="guidance-advice-box" class="rounded-2xl bg-slate-950/75 border border-slate-800/80 px-3 py-2.5 text-xs text-slate-300 leading-relaxed">
+                Rialzo massimo entro 2,0 cm: assetto già adeguato senza necessità di cunei.
+            </div>
+        </section>
+    </main>
+
+    <!-- Controlli Blocco Misura, Calibrazione & Modalità Test -->
+    <footer class="space-y-2.5 pt-2">
+
+        <!-- Blocca misura: media su qualche secondo e congela il risultato -->
+        <button id="btn-freeze" class="w-full py-3.5 px-3 rounded-2xl bg-sky-500 hover:bg-sky-400 active:scale-[0.98] text-slate-950 text-sm font-bold shadow-lg shadow-sky-500/20 transition">
+            Blocca misura (3 s)
+        </button>
+
+        <div class="grid grid-cols-3 gap-2">
+            <button id="btn-calibrate" class="col-span-2 py-3 px-3 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-[0.98] border border-slate-700 text-xs font-bold text-white flex items-center justify-center gap-1.5 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Calibra Zero
+            </button>
+            <button id="btn-reset-zero" class="py-3 px-2 rounded-2xl bg-slate-900 hover:bg-slate-800 active:scale-[0.98] border border-slate-800 text-xs font-semibold text-slate-400 transition">
+                Reset Zero
+            </button>
+        </div>
+
+        <!-- Toggle Simulazione / Test PC -->
+        <div class="rounded-2xl bg-slate-900/80 border border-slate-800/80 px-3.5 py-2.5">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-slate-300">Modalità Simulazione / Test</span>
+                <label class="relative inline-flex items-center cursor-pointer">
+                    <input type="checkbox" id="toggle-sim" class="sr-only peer">
+                    <div class="w-9 h-5 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-sky-500"></div>
+                </label>
+            </div>
+
+            <!-- Sliders Simulazione (nascosti di default) -->
+            <div id="sim-controls" class="hidden mt-3 pt-3 border-t border-slate-800 space-y-3">
+                <div>
+                    <div class="flex justify-between text-[11px] text-slate-400 mb-1">
+                        <span>Inclinazione Muso/Coda (Beccheggio)</span>
+                        <span id="sim-pitch-val" class="font-mono text-sky-400">0.0°</span>
+                    </div>
+                    <input type="range" id="sim-pitch" min="-5" max="5" step="0.1" value="0" class="w-full">
+                </div>
+                <div>
+                    <div class="flex justify-between text-[11px] text-slate-400 mb-1">
+                        <span>Inclinazione Destra/Sinistra (Rollio)</span>
+                        <span id="sim-roll-val" class="font-mono text-sky-400">0.0°</span>
+                    </div>
+                    <input type="range" id="sim-roll" min="-5" max="5" step="0.1" value="0" class="w-full">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modale Impostazioni: misure ruote + cunei disponibili -->
+    <div id="modal-settings" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+        <div class="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl bg-slate-900 border border-slate-700 p-5 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h2 class="text-base font-bold text-white">Impostazioni</h2>
+                <button id="btn-close-settings" class="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white" aria-label="Chiudi">✕</button>
+            </div>
+
+            <!-- Misure ruote -->
+            <div class="space-y-3">
+                <div>
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Misure ruote camper</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed mt-1">
+                        Distanze in centimetri tra i centri delle ruote, usate per calcolare i cm di rialzo necessari.
+                    </p>
+                </div>
+                <div>
+                    <label for="input-wheelbase" class="block text-xs font-semibold text-slate-300 mb-1">Passo / Interasse (cm)</label>
+                    <input type="number" id="input-wheelbase" value="375" min="150" max="700" inputmode="decimal" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono text-sm focus:outline-none focus:border-sky-500">
+                    <span class="text-[11px] text-slate-500">Distanza tra asse anteriore e posteriore. Default: 375 cm</span>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="input-track-front" class="block text-xs font-semibold text-slate-300 mb-1">Carreggiata ant. (cm)</label>
+                        <input type="number" id="input-track-front" value="175" min="100" max="300" inputmode="decimal" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono text-sm focus:outline-none focus:border-sky-500">
+                    </div>
+                    <div>
+                        <label for="input-track-rear" class="block text-xs font-semibold text-slate-300 mb-1">Carreggiata post. (cm)</label>
+                        <input type="number" id="input-track-rear" value="175" min="100" max="300" inputmode="decimal" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono text-sm focus:outline-none focus:border-sky-500">
+                    </div>
+                </div>
+                <span class="block text-[11px] text-slate-500 -mt-1">Distanza tra ruota sinistra e destra, misurata sullo stesso asse. Default: 175 cm</span>
+            </div>
+
+            <!-- Cunei disponibili -->
+            <div class="space-y-2.5 pt-3 border-t border-slate-800">
+                <div>
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Cunei a disposizione</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed mt-1">
+                        Disattiva una coppia se non l'hai con te: l'app consiglierà solo i cunei abilitati.
+                    </p>
+                </div>
+
+                <div class="flex items-center justify-between gap-3 rounded-2xl bg-slate-950/80 border border-slate-800 px-3.5 py-3">
+                    <div>
+                        <div class="text-sm font-bold text-amber-300">Coppia Thule <span class="text-slate-400 font-medium">(2 cunei)</span></div>
+                        <div id="desc-thule" class="text-[11px] text-slate-400 mt-0.5 font-mono"></div>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer flex-shrink-0">
+                        <input type="checkbox" id="toggle-thule" class="sr-only peer" checked>
+                        <div class="w-9 h-5 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-amber-500"></div>
+                    </label>
+                </div>
+
+                <div class="flex items-center justify-between gap-3 rounded-2xl bg-slate-950/80 border border-slate-800 px-3.5 py-3">
+                    <div>
+                        <div class="text-sm font-bold text-violet-300">Coppia Fiamma <span class="text-slate-400 font-medium">(2 cunei)</span></div>
+                        <div id="desc-fiamma" class="text-[11px] text-slate-400 mt-0.5 font-mono"></div>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer flex-shrink-0">
+                        <input type="checkbox" id="toggle-fiamma" class="sr-only peer" checked>
+                        <div class="w-9 h-5 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-violet-500"></div>
+                    </label>
+                </div>
+            </div>
+
+            <div class="pt-2 flex gap-2">
+                <button id="btn-save-settings" class="w-full py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition">
+                    Salva Impostazioni
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifiche -->
+    <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300 px-4 py-2 rounded-full bg-slate-800 border border-slate-600 text-xs font-semibold text-white shadow-xl">
+        Messaggio
+    </div>
+
+    <script>
+        /**
+         * Cunei a disposizione. Per cambiare altezze o quantità basta modificare qui.
+         * Ogni cuneo ha più gradini: "steps" sono le altezze in cm di ciascun gradino.
+         */
+        const WEDGE_TYPES = {
+            thule: {
+                label: 'Thule',
+                steps: [4.4, 7.8, 11.2],
+                count: 2,
+                bias: 0,       // a parità di risultato preferisce Thule
+                chip: 'bg-amber-500/20 text-amber-300',
+                border: 'border-amber-500/50',
+                dot: 'bg-amber-400',
+                text: 'text-amber-300'
+            },
+            fiamma: {
+                label: 'Fiamma',
+                steps: [7, 13, 17],
+                count: 2,
+                bias: 0.001,
+                chip: 'bg-violet-500/20 text-violet-300',
+                border: 'border-violet-500/50',
+                dot: 'bg-violet-400',
+                text: 'text-violet-300'
+            }
+        };
+        const WEDGE_KEYS = Object.keys(WEDGE_TYPES);
+
+        /**
+         * Stato globale dell'applicazione
+         */
+        const state = {
+            wheelbase: 375,         // Passo in cm
+            trackFront: 175,        // Carreggiata anteriore in cm
+            trackRear: 175,         // Carreggiata posteriore in cm
+            wedgeEnabled: { thule: true, fiamma: true }, // Coppie di cunei abilitate
+            prevPick: { fl: 'none', fr: 'none', rl: 'none', rr: 'none' }, // Ultima scelta per isteresi
+            offsetPitch: 0,         // Offset calibrazione beccheggio (gradi)
+            offsetRoll: 0,          // Offset calibrazione rollio (gradi)
+            rawPitch: 0,            // Ultima lettura grezza beccheggio (gradi)
+            rawRoll: 0,             // Ultima lettura grezza rollio (gradi)
+            smoothPitch: 0,         // Lettura filtrata (low-pass)
+            smoothRoll: 0,          // Lettura filtrata (low-pass)
+            hasFirstSample: false,  // Inizializzazione filtro al primo dato valido
+            isCalibrating: false,   // Calibrazione mediata in corso
+            calibSamples: [],       // Campioni grezzi raccolti durante la calibrazione
+            freeze: {               // Blocco misura (media su FREEZE_MS e congelamento)
+                collecting: false,  // Sto raccogliendo campioni
+                active: false,      // Misura congelata
+                start: 0,           // Istante di inizio raccolta
+                samples: [],        // Campioni grezzi {p, r}
+                pitch: 0,           // Beccheggio medio congelato (gradi)
+                roll: 0             // Rollio medio congelato (gradi)
+            },
+            sensorsActive: false,
+            simMode: false
+        };
+
+        // Parametri stabilizzazione sensori e soglie
+        const ALPHA = 0.03;             // Fattore di smorzamento filtro passa-basso (più basso = più stabile)
+        const CALIB_TARGET = 180;       // Campioni per la media di calibrazione (~3 s a 60 Hz)
+        const FREEZE_MS = 3000;         // Durata della media per "Blocca misura" (ms)
+        const FREEZE_MAX_SPREAD = 0.15; // Deviazione standard massima (gradi) oltre cui la misura è "instabile"
+        const DEADBAND_CM = 0.4;        // Zona morta (cm): sotto questo valore considera 0,0 cm
+        const LEVEL_TOLERANCE_CM = 2.0; // Soglia massima (cm) per considerare il camper "IN BOLLA"
+        const NO_WEDGE_PENALTY = 25;    // Penalità per lasciare senza cuneo una ruota che ne avrebbe bisogno
+        const PLAN_HYSTERESIS = 2.0;    // Bonus alla scelta precedente per evitare che i consigli "ballino"
+        const MAX_RESIDUAL_CM = 3.5;    // Errore residuo oltre il quale il livellamento è considerato impossibile
+
+        // Riferimenti DOM
+        const els = {
+            btnStartSensors: document.getElementById('btn-start-sensors'),
+            sensorCtaBox: document.getElementById('sensor-cta-box'),
+            headerSubtitle: document.getElementById('header-subtitle'),
+            statusBanner: document.getElementById('status-banner'),
+            statusIcon: document.getElementById('status-icon'),
+            statusTitle: document.getElementById('status-title'),
+            statusSubtitle: document.getElementById('status-subtitle'),
+            readoutPitch: document.getElementById('readout-pitch'),
+            readoutRoll: document.getElementById('readout-roll'),
+            bubbleDot: document.getElementById('bubble-dot'),
+            slopeTypeBadge: document.getElementById('slope-type-badge'),
+            deltaLateral: document.getElementById('delta-lateral'),
+            deltaLongitudinal: document.getElementById('delta-longitudinal'),
+            guidanceAdviceBox: document.getElementById('guidance-advice-box'),
+            btnFreeze: document.getElementById('btn-freeze'),
+            btnCalibrate: document.getElementById('btn-calibrate'),
+            btnResetZero: document.getElementById('btn-reset-zero'),
+            toggleSim: document.getElementById('toggle-sim'),
+            simControls: document.getElementById('sim-controls'),
+            simPitch: document.getElementById('sim-pitch'),
+            simRoll: document.getElementById('sim-roll'),
+            simPitchVal: document.getElementById('sim-pitch-val'),
+            simRollVal: document.getElementById('sim-roll-val'),
+            btnSettings: document.getElementById('btn-settings'),
+            modalSettings: document.getElementById('modal-settings'),
+            btnCloseSettings: document.getElementById('btn-close-settings'),
+            btnSaveSettings: document.getElementById('btn-save-settings'),
+            inputWheelbase: document.getElementById('input-wheelbase'),
+            inputTrackFront: document.getElementById('input-track-front'),
+            inputTrackRear: document.getElementById('input-track-rear'),
+            toggleThule: document.getElementById('toggle-thule'),
+            toggleFiamma: document.getElementById('toggle-fiamma'),
+            descThule: document.getElementById('desc-thule'),
+            descFiamma: document.getElementById('desc-fiamma'),
+            toast: document.getElementById('toast')
+        };
+
+        const calibrateDefaultHtml = els.btnCalibrate.innerHTML;
+
+        const FREEZE_BTN_BASE = "w-full py-3.5 px-3 rounded-2xl active:scale-[0.98] text-sm font-bold transition";
+        const FREEZE_BTN_IDLE = `${FREEZE_BTN_BASE} bg-sky-500 hover:bg-sky-400 text-slate-950 shadow-lg shadow-sky-500/20`;
+        const FREEZE_BTN_BUSY = `${FREEZE_BTN_BASE} bg-slate-800 border border-sky-500/60 text-sky-300`;
+        const FREEZE_BTN_LOCKED = `${FREEZE_BTN_BASE} bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/20`;
+
+        const WHEEL_KEYS = ['fl', 'fr', 'rl', 'rr'];
+        const WHEEL_LABELS = { fl: 'Ant. Sx', fr: 'Ant. Dx', rl: 'Post. Sx', rr: 'Post. Dx' };
+
+        /**
+         * Formatta un valore numerico in centimetri con virgola italiana
+         */
+        function formatCm(val) {
+            return `${Number(val || 0).toFixed(1).replace('.', ',')} cm`;
         }
 
-        .deltas-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            margin-bottom: 10px;
+        /**
+         * Altezza di un gradino senza decimali inutili (7 -> "7", 4.4 -> "4,4")
+         */
+        function fmtH(h) {
+            return Number.isInteger(h) ? String(h) : h.toFixed(1).replace('.', ',');
         }
 
-        .delta-card {
-            background: var(--card-2);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 8px 10px;
+        function round1(v) {
+            return Math.round(v * 10) / 10;
         }
 
-        .delta-title {
-            font-size: 10px;
-            color: var(--muted);
-            text-transform: uppercase;
+        /**
+         * Aggiorna lo stato visivo del pulsante di calibrazione durante la media
+         */
+        function setCalibrateButtonBusy(busy, label) {
+            els.btnCalibrate.disabled = busy;
+            if (busy) {
+                els.btnCalibrate.textContent = label || 'Calibrazione...';
+            } else {
+                els.btnCalibrate.innerHTML = calibrateDefaultHtml;
+            }
         }
 
-        .delta-val {
-            font-size: 14px;
-            font-weight: 700;
-            font-family: ui-monospace, monospace;
-            margin-top: 3px;
+        /**
+         * Riporta il pulsante "Blocca misura" allo stato iniziale
+         */
+        function setFreezeButtonIdle() {
+            els.btnFreeze.className = FREEZE_BTN_IDLE;
+            els.btnFreeze.textContent = `Blocca misura (${FREEZE_MS / 1000} s)`;
         }
 
-        .advice-card {
-            background: var(--card-2);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 11px 12px;
-            font-size: 12px;
-            color: #e2e8f0;
-            line-height: 1.45;
+        /**
+         * Annulla blocco misura (sia raccolta in corso sia misura congelata)
+         */
+        function cancelFreeze() {
+            state.freeze.collecting = false;
+            state.freeze.active = false;
+            state.freeze.samples = [];
+            state.hasFirstSample = false; // il filtro riparte dalla prossima lettura live
+            setFreezeButtonIdle();
         }
 
-        .rec-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            padding: 6px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        /**
+         * Ricalcola la vista con la sorgente corrente (simulazione, misura bloccata o live)
+         */
+        function refreshView() {
+            if (state.simMode) {
+                updateCalculations(Number(els.simPitch.value), Number(els.simRoll.value));
+            } else if (state.freeze.active) {
+                updateCalculations(state.freeze.pitch, state.freeze.roll);
+            } else if (state.sensorsActive) {
+                updateCalculations(state.smoothPitch, state.smoothRoll);
+            } else {
+                updateCalculations(state.offsetPitch, state.offsetRoll);
+            }
         }
 
-        .rec-row:last-child {
-            border-bottom: none;
+        /**
+         * Riepilogo cunei abilitati nell'intestazione
+         */
+        function updateHeaderSubtitle() {
+            const active = WEDGE_KEYS
+                .filter(k => state.wedgeEnabled[k])
+                .map(k => `${WEDGE_TYPES[k].label} ×${WEDGE_TYPES[k].count}`);
+            els.headerSubtitle.textContent = active.length
+                ? `Cunei: ${active.join(' · ')}`
+                : 'Nessun cuneo abilitato';
         }
 
-        .rec-badge {
-            font-family: ui-monospace, monospace;
-            font-size: 11px;
-            font-weight: 700;
-            padding: 3px 8px;
-            border-radius: 7px;
+        /**
+         * Carica impostazioni e calibrazione da localStorage
+         */
+        function loadStorage() {
+            try {
+                const saved = JSON.parse(localStorage.getItem('camper_leveler_cfg'));
+                if (saved) {
+                    if (saved.wheelbase) state.wheelbase = Number(saved.wheelbase);
+                    // Compatibilità con la versione precedente (carreggiata unica)
+                    if (saved.trackWidth) {
+                        state.trackFront = Number(saved.trackWidth);
+                        state.trackRear = Number(saved.trackWidth);
+                    }
+                    if (saved.trackFront) state.trackFront = Number(saved.trackFront);
+                    if (saved.trackRear) state.trackRear = Number(saved.trackRear);
+                    if (typeof saved.offsetPitch === 'number') state.offsetPitch = saved.offsetPitch;
+                    if (typeof saved.offsetRoll === 'number') state.offsetRoll = saved.offsetRoll;
+                    if (saved.wedgeEnabled) {
+                        WEDGE_KEYS.forEach(k => {
+                            if (typeof saved.wedgeEnabled[k] === 'boolean') state.wedgeEnabled[k] = saved.wedgeEnabled[k];
+                        });
+                    }
+                }
+            } catch (e) {
+                console.warn('Errore lettura localStorage:', e);
+            }
         }
 
-        .rec-fiamma {
-            background: rgba(56, 189, 248
+        /**
+         * Salva impostazioni e calibrazione in localStorage
+         */
+        function saveStorage() {
+            try {
+                localStorage.setItem('camper_leveler_cfg', JSON.stringify({
+                    wheelbase: state.wheelbase,
+                    trackFront: state.trackFront,
+                    trackRear: state.trackRear,
+                    wedgeEnabled: state.wedgeEnabled,
+                    offsetPitch: state.offsetPitch,
+                    offsetRoll: state.offsetRoll
+                }));
+            } catch (e) {
+                console.warn('Errore salvataggio localStorage:', e);
+            }
+        }
+
+        /**
+         * Mostra un piccolo messaggio temporaneo (toast)
+         */
+        let toastTimer;
+        function showToast(msg) {
+            els.toast.textContent = msg;
+            els.toast.classList.remove('opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                els.toast.classList.add('opacity-0');
+            }, 2200);
+        }
+
+        /**
+         * Stabilizza i centimetri applicando zona morta e arrotondamento al decimo
+         */
+        function stabilizeCm(rawCm) {
+            if (rawCm <= DEADBAND_CM) return 0;
+            return Math.round(rawCm * 10) / 10;
+        }
+
+        /**
+         * Sceglie quali cunei usare e su quale ruota.
+         * Prova tutte le combinazioni (ogni ruota: nessun cuneo oppure un gradino di un cuneo abilitato),
+         * rispettando il numero di cunei disponibili per tipo, e tiene quella con l'errore residuo minore.
+         * Il rialzo di una ruota lasciata senza cuneo pur ne avendo bisogno è fortemente penalizzato.
+         */
+        function planWedges(lifts) {
+            const opts = [];
+            const available = {};
+            WEDGE_KEYS.forEach(type => {
+                available[type] = state.wedgeEnabled[type] ? WEDGE_TYPES[type].count : 0;
+                if (!state.wedgeEnabled[type]) return;
+                WEDGE_TYPES[type].steps.forEach((h, i) => {
+                    opts.push({ key: `${type}:${i + 1}`, type, step: i + 1, height: h });
+                });
+            });
+
+            const used = {};
+            WEDGE_KEYS.forEach(t => { used[t] = 0; });
+
+            let best = { cost: Infinity, pick: null };
+            const pick = {};
+
+            function search(i, cost) {
+                if (i === WHEEL_KEYS.length) {
+                    if (cost < best.cost) best = { cost, pick: Object.assign({}, pick) };
+                    return;
+                }
+                const w = WHEEL_KEYS[i];
+                const L = lifts[w];
+                const prev = state.prevPick[w];
+
+                // Nessun cuneo su questa ruota
+                pick[w] = null;
+                const noneCost = L * L
+                    + (L > LEVEL_TOLERANCE_CM ? NO_WEDGE_PENALTY : 0)
+                    - (prev === 'none' ? PLAN_HYSTERESIS : 0);
+                search(i + 1, cost + noneCost);
+
+                // Un gradino di un cuneo disponibile
+                for (const o of opts) {
+                    if (used[o.type] >= available[o.type]) continue;
+                    used[o.type]++;
+                    pick[w] = o;
+                    const err = o.height - L;
+                    const c = err * err + WEDGE_TYPES[o.type].bias - (prev === o.key ? PLAN_HYSTERESIS : 0);
+                    search(i + 1, cost + c);
+                    used[o.type]--;
+                }
+                pick[w] = null;
+            }
+
+            search(0, 0);
+
+            const recs = {};
+            WHEEL_KEYS.forEach(w => {
+                const o = best.pick[w];
+                if (!o) {
+                    recs[w] = { type: null, step: 0, height: 0, label: 'A terra', residualCm: lifts[w] };
+                    state.prevPick[w] = 'none';
+                } else {
+                    recs[w] = {
+                        type: o.type,
+                        step: o.step,
+                        height: o.height,
+                        label: `${WEDGE_TYPES[o.type].label} ${fmtH(o.height)} cm`,
+                        residualCm: round1(Math.abs(o.height - lifts[w]))
+                    };
+                    state.prevPick[w] = o.key;
+                }
+            });
+            return recs;
+        }
+
+        /**
+         * Aggiorna il pannello di guida pratica: delta assi, tipo di pendenza e consiglio sui cunei
+         */
+        function updateGuidancePanel(ctx) {
+            const { lifts, recs, isLevel, isImpossible, impossibleReason, wedgeWheels, maxResidual } = ctx;
+
+            const leftAvg = (lifts.fl + lifts.rl) / 2;
+            const rightAvg = (lifts.fr + lifts.rr) / 2;
+            const frontAvg = (lifts.fl + lifts.fr) / 2;
+            const rearAvg = (lifts.rl + lifts.rr) / 2;
+
+            const deltaLat = Math.abs(leftAvg - rightAvg);
+            const deltaLong = Math.abs(frontAvg - rearAvg);
+
+            els.deltaLateral.textContent = formatCm(deltaLat);
+            els.deltaLongitudinal.textContent = formatCm(deltaLong);
+
+            if (isLevel) {
+                els.slopeTypeBadge.className = "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30";
+                els.slopeTypeBadge.textContent = "In bolla";
+                els.guidanceAdviceBox.className = "rounded-2xl bg-slate-950/75 border border-slate-800/80 px-3 py-2.5 text-xs text-slate-300 leading-relaxed";
+                els.guidanceAdviceBox.textContent = `Rialzo massimo entro ${formatCm(LEVEL_TOLERANCE_CM)}: assetto già adeguato senza necessità di cunei.`;
+                return;
+            }
+
+            const ratioThreshold = 0.65;
+            let slopeLabel = "Pendenza mista";
+            let badgeClass = "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30";
+            const amberBadge = "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30";
+
+            if (deltaLat > DEADBAND_CM && deltaLong <= DEADBAND_CM * ratioThreshold) {
+                slopeLabel = "Prevalente laterale (Rollio)";
+                badgeClass = amberBadge;
+            } else if (deltaLong > DEADBAND_CM && deltaLat <= DEADBAND_CM * ratioThreshold) {
+                slopeLabel = "Prevalente longitudinale (Beccheggio)";
+                badgeClass = amberBadge;
+            } else if (deltaLat > deltaLong * 1.45) {
+                slopeLabel = "Prevalente laterale (Rollio)";
+                badgeClass = amberBadge;
+            } else if (deltaLong > deltaLat * 1.45) {
+                slopeLabel = "Prevalente longitudinale (Beccheggio)";
+                badgeClass = amberBadge;
+            }
+
+            els.slopeTypeBadge.className = badgeClass;
+            els.slopeTypeBadge.textContent = slopeLabel;
+
+            // Impossibile con i cunei abilitati
+            if (isImpossible || wedgeWheels.length === 0) {
+                els.guidanceAdviceBox.className = "rounded-2xl bg-rose-950/35 border border-rose-500/40 px-3 py-3 text-sm font-bold text-rose-200 leading-relaxed text-center";
+                els.guidanceAdviceBox.innerHTML = `Impossibile livellare il Camper. Spostarsi.<div class="mt-1 text-xs font-medium text-rose-300/90">${impossibleReason || ''}</div>`;
+                return;
+            }
+
+            const activeResiduals = wedgeWheels
+                .map(k => `${WHEEL_LABELS[k]}: residuo ${formatCm(recs[k].residualCm)}`);
+
+            const residualSummary = activeResiduals.length > 0
+                ? `<div class="mt-1.5 pt-1.5 border-t border-white/10 font-mono text-[11px] text-sky-300">Errore residuo stimato — ${activeResiduals.join(' · ')}</div>`
+                : '';
+
+            // Consiglio di posizionamento: una riga per cuneo, dalla ruota che richiede più rialzo
+            const sorted = wedgeWheels.slice().sort((a, b) => lifts[b] - lifts[a]);
+            const counts = {};
+            sorted.forEach(k => { counts[recs[k].type] = (counts[recs[k].type] || 0) + 1; });
+            const summary = Object.keys(counts)
+                .map(t => `<span class="${WEDGE_TYPES[t].text}">${WEDGE_TYPES[t].label} ×${counts[t]}</span>`)
+                .join(', ');
+            const title = sorted.length === 1
+                ? `Serve 1 cuneo (${summary})`
+                : `Servono ${sorted.length} cunei (${summary})`;
+            const tail = sorted.length === 1
+                ? "Posizionalo e sali con calma fino a raggiungere la bolla."
+                : "Parti dalla ruota indicata come MAX e sali con calma fino a raggiungere la bolla.";
+            const rows = sorted.map(k => {
+                const r = recs[k];
+                const T = WEDGE_TYPES[r.type];
+                return `<div class="flex items-center justify-between gap-2 py-0.5"><span class="font-semibold text-slate-100">${WHEEL_LABELS[k]}</span><span class="font-mono ${T.text}">${T.label} ${fmtH(r.height)} cm · ${r.step}° gradino</span></div>`;
+            }).join('');
+
+            const approxNote = maxResidual > LEVEL_TOLERANCE_CM
+                ? `<div class="mt-1.5 text-amber-300">Precisione limitata: con i cunei abilitati resta un errore di circa ${formatCm(maxResidual)}.</div>`
+                : '';
+
+            els.guidanceAdviceBox.className = "rounded-2xl bg-slate-950/75 border border-slate-800/80 px-3 py-2.5 text-xs text-slate-300 leading-relaxed";
+            els.guidanceAdviceBox.innerHTML = `<div class="font-bold text-sky-300 mb-1">${title}</div>${rows}<div class="mt-1.5 text-slate-400">${tail}</div>${approxNote}${residualSummary}`;
+        }
+
+        /**
+         * Calcola i dislivelli e aggiorna l'interfaccia grafica
+         */
+        function updateCalculations(pitchDeg, rollDeg) {
+            const netPitch = pitchDeg - state.offsetPitch;
+            const netRoll = rollDeg - state.offsetRoll;
+
+            els.readoutPitch.textContent = `${netPitch >= 0 ? '+' : ''}${netPitch.toFixed(1)}°`;
+            els.readoutRoll.textContent = `${netRoll >= 0 ? '+' : ''}${netRoll.toFixed(1)}°`;
+
+            const maxOffsetPx = 34;
+            const bx = Math.max(-maxOffsetPx, Math.min(maxOffsetPx, (netRoll / 4) * maxOffsetPx));
+            const by = Math.max(-maxOffsetPx, Math.min(maxOffsetPx, (-netPitch / 4) * maxOffsetPx));
+            els.bubbleDot.style.transform = `translate(${bx}px, ${by}px)`;
+
+            const pitchRad = (netPitch * Math.PI) / 180;
+            const rollRad = (netRoll * Math.PI) / 180;
+
+            /**
+             * Convenzione segni:
+             * netPitch > 0 => Muso più alto della coda => serve alzare il posteriore
+             * netRoll > 0  => Lato destro più alto del sinistro => serve alzare il lato sinistro
+             */
+            const halfL = state.wheelbase / 2;
+            const halfWF = state.trackFront / 2;
+            const halfWR = state.trackRear / 2;
+
+            const dPitch = halfL * Math.tan(pitchRad);
+            const dRollF = halfWF * Math.tan(rollRad);
+            const dRollR = halfWR * Math.tan(rollRad);
+
+            const relHeights = {
+                fl: +dPitch + dRollF,
+                fr: +dPitch - dRollF,
+                rl: -dPitch + dRollR,
+                rr: -dPitch - dRollR
+            };
+
+            const maxH = Math.max(relHeights.fl, relHeights.fr, relHeights.rl, relHeights.rr);
+
+            const lifts = {
+                fl: stabilizeCm(Math.max(0, maxH - relHeights.fl)),
+                fr: stabilizeCm(Math.max(0, maxH - relHeights.fr)),
+                rl: stabilizeCm(Math.max(0, maxH - relHeights.rl)),
+                rr: stabilizeCm(Math.max(0, maxH - relHeights.rr))
+            };
+
+            const maxLiftNeeded = Math.max(lifts.fl, lifts.fr, lifts.rl, lifts.rr);
+            const isLevel = maxLiftNeeded <= LEVEL_TOLERANCE_CM;
+
+            // Piano cunei: quali cunei e su quale ruota (in bolla: nessun cuneo necessario)
+            let recs;
+            if (isLevel) {
+                recs = {};
+                WHEEL_KEYS.forEach(w => {
+                    state.prevPick[w] = 'none';
+                    recs[w] = { type: null, step: 0, height: 0, label: 'A terra', residualCm: 0 };
+                });
+            } else {
+                recs = planWedges(lifts);
+            }
+
+            const wedgeWheels = WHEEL_KEYS.filter(w => recs[w].type);
+            const maxResidual = round1(Math.max(...WHEEL_KEYS.map(w =>
+                recs[w].type ? recs[w].residualCm : (isLevel ? 0 : lifts[w])
+            )));
+            const anyEnabled = WEDGE_KEYS.some(k => state.wedgeEnabled[k]);
+            const missingWedge = WHEEL_KEYS.some(w => !recs[w].type && lifts[w] > LEVEL_TOLERANCE_CM);
+
+            const isImpossible = !isLevel && (!anyEnabled || maxResidual > MAX_RESIDUAL_CM);
+            let impossibleReason = '';
+            if (isImpossible) {
+                if (!anyEnabled) impossibleReason = 'Nessun cuneo abilitato nelle impostazioni.';
+                else if (missingWedge) impossibleReason = 'Servirebbero più cunei di quelli abilitati.';
+                else impossibleReason = 'Dislivello oltre l\'altezza dei cunei disponibili.';
+            }
+
+            if (isLevel) {
+                els.statusBanner.className = "rounded-2xl p-3.5 bg-emerald-950/60 border border-emerald-500/40 flex items-center justify-between transition-colors duration-300";
+                els.statusIcon.className = "w-10 h-10 rounded-xl bg-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold text-lg";
+                els.statusIcon.textContent = "✓";
+                els.statusTitle.className = "text-sm font-extrabold text-emerald-300";
+                els.statusTitle.textContent = "IN BOLLA";
+                els.statusSubtitle.textContent = `Entro ${formatCm(LEVEL_TOLERANCE_CM)} di tolleranza`;
+                els.bubbleDot.style.backgroundColor = "#34d399";
+            } else if (isImpossible) {
+                els.statusBanner.className = "rounded-2xl p-3.5 bg-rose-950/60 border border-rose-500/40 flex items-center justify-between transition-colors duration-300";
+                els.statusIcon.className = "w-10 h-10 rounded-xl bg-rose-500/20 flex items-center justify-center text-rose-400 font-bold text-lg";
+                els.statusIcon.textContent = "✕";
+                els.statusTitle.className = "text-sm font-extrabold text-rose-300";
+                els.statusTitle.textContent = "IMPOSSIBILE LIVELLARE";
+                els.statusSubtitle.textContent = impossibleReason;
+                els.bubbleDot.style.backgroundColor = "#fb7185";
+            } else {
+                els.statusBanner.className = "rounded-2xl p-3.5 bg-amber-950/50 border border-amber-500/40 flex items-center justify-between transition-colors duration-300";
+                els.statusIcon.className = "w-10 h-10 rounded-xl bg-amber-500/20 flex items-center justify-center text-amber-400 font-bold text-lg";
+                els.statusIcon.textContent = "!";
+                els.statusTitle.className = "text-sm font-extrabold text-amber-300";
+                els.statusTitle.textContent = "DA LIVELLARE";
+                els.statusSubtitle.textContent = `Rialzo max: ${formatCm(maxLiftNeeded)} · ${wedgeWheels.length} ${wedgeWheels.length === 1 ? 'cuneo' : 'cunei'}`;
+                els.bubbleDot.style.backgroundColor = "#fbbf24";
+            }
+
+            // Quando la misura è bloccata lo segnala nel sottotitolo
+            if (state.freeze.active && !state.simMode) {
+                els.statusSubtitle.textContent += ' · misura fissata';
+            }
+
+            WHEEL_KEYS.forEach(wheel => {
+                const cm = lifts[wheel];
+                const rec = recs[wheel];
+
+                // Il cuneo si mostra solo se serve e se il livellamento è possibile
+                const showWedge = !!rec.type && !isImpossible;
+                const isMaxWheel = showWedge && Math.abs(cm - maxLiftNeeded) < 0.05;
+                const cardEl = document.getElementById(`card-${wheel}`);
+                const cmEl = document.getElementById(`cm-${wheel}`);
+                const stepEl = document.getElementById(`step-${wheel}`);
+                const resEl = document.getElementById(`res-${wheel}`);
+                const badgeEl = document.getElementById(`badge-${wheel}`);
+                const maxTagEl = document.getElementById(`max-tag-${wheel}`);
+
+                const wedgeMissing = !rec.type && !isLevel && cm > LEVEL_TOLERANCE_CM;
+
+                maxTagEl.classList.toggle('hidden', !isMaxWheel);
+                cmEl.innerHTML = `${cm.toFixed(1).replace('.', ',')} <span class="text-xs font-medium text-slate-400">cm</span>`;
+
+                if (rec.type && isImpossible) {
+                    stepEl.textContent = "—";
+                } else if (wedgeMissing) {
+                    stepEl.textContent = "Cuneo mancante";
+                } else {
+                    stepEl.textContent = rec.label;
+                }
+
+                if (showWedge) {
+                    resEl.textContent = `${rec.step}° gradino · residuo ${formatCm(rec.residualCm)}`;
+                    resEl.classList.remove('hidden');
+                } else {
+                    resEl.textContent = '';
+                    resEl.classList.add('hidden');
+                }
+
+                const alignClass = wheel.endsWith('r') ? 'text-right' : '';
+                const maxRingClass = isMaxWheel ? 'ring-2 ring-sky-400/80 shadow-lg shadow-sky-500/10' : '';
+
+                if (!rec.type && !wedgeMissing) {
+                    cardEl.className = `relative z-10 rounded-2xl p-3 bg-slate-950/90 border border-slate-800 ${alignClass} transition-all`;
+                    stepEl.className = "mt-1.5 inline-block text-[11px] font-semibold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400";
+                    badgeEl.className = "w-2.5 h-2.5 rounded-full bg-emerald-400";
+                } else if (wedgeMissing || isImpossible) {
+                    cardEl.className = `relative z-10 rounded-2xl p-3 bg-slate-950/90 border border-rose-500/30 ${alignClass} transition-all`;
+                    stepEl.className = "mt-1.5 inline-block text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-800 text-slate-400";
+                    badgeEl.className = "w-2.5 h-2.5 rounded-full bg-rose-400";
+                } else {
+                    const T = WEDGE_TYPES[rec.type];
+                    const borderColor = isMaxWheel ? 'border-sky-400/80' : T.border;
+                    cardEl.className = `relative z-10 rounded-2xl p-3 bg-slate-900 border ${borderColor} ${alignClass} ${maxRingClass} transition-all`;
+                    stepEl.className = `mt-1.5 inline-block text-[11px] font-bold px-2 py-0.5 rounded-md ${T.chip}`;
+                    badgeEl.className = `w-2.5 h-2.5 rounded-full ${T.dot} animate-pulse`;
+                }
+            });
+
+            updateGuidancePanel({ lifts, recs, isLevel, isImpossible, impossibleReason, wedgeWheels, maxResidual });
+        }
+
+        /**
+         * Termina la raccolta del blocco misura: calcola media e deviazione standard e congela
+         */
+        function finishFreeze() {
+            const s = state.freeze.samples;
+            const n = s.length;
+            const mean = k => s.reduce((a, x) => a + x[k], 0) / n;
+            const std = (k, m) => Math.sqrt(s.reduce((a, x) => a + (x[k] - m) ** 2, 0) / n);
+
+            const mp = mean('p');
+            const mr = mean('r');
+            const spread = Math.max(std('p', mp), std('r', mr));
+
+            state.freeze.collecting = false;
+            state.freeze.active = true;
+            state.freeze.pitch = mp;
+            state.freeze.roll = mr;
+            state.freeze.samples = [];
+
+            els.btnFreeze.className = FREEZE_BTN_LOCKED;
+            els.btnFreeze.textContent = 'Sblocca (misura fissata)';
+            updateCalculations(mp, mr);
+
+            showToast(spread > FREEZE_MAX_SPREAD
+                ? 'Camper instabile durante la misura: riprova da fermo'
+                : 'Misura fissata');
+        }
+
+        /**
+         * Gestore evento DeviceOrientation (iOS & Android)
+         */
+        function handleOrientation(event) {
+            if (state.simMode) return;
+            if (event.beta === null || event.gamma === null) return;
+
+            // Misura congelata: ignora le letture live
+            if (state.freeze.active) return;
+
+            state.rawPitch = event.beta;
+            state.rawRoll = event.gamma;
+
+            if (!state.hasFirstSample) {
+                state.smoothPitch = state.rawPitch;
+                state.smoothRoll = state.rawRoll;
+                state.hasFirstSample = true;
+            } else {
+                state.smoothPitch = state.smoothPitch + ALPHA * (state.rawPitch - state.smoothPitch);
+                state.smoothRoll = state.smoothRoll + ALPHA * (state.rawRoll - state.smoothRoll);
+            }
+
+            // Calibrazione mediata (usa letture grezze: la media non è alterata dal ritardo del filtro)
+            if (state.isCalibrating) {
+                state.calibSamples.push({ pitch: state.rawPitch, roll: state.rawRoll });
+                const n = state.calibSamples.length;
+                setCalibrateButtonBusy(true, `Calibrazione... ${Math.round((n / CALIB_TARGET) * 100)}%`);
+
+                if (n >= CALIB_TARGET) {
+                    const sum = state.calibSamples.reduce(
+                        (acc, s) => ({ pitch: acc.pitch + s.pitch, roll: acc.roll + s.roll }),
+                        { pitch: 0, roll: 0 }
+                    );
+                    state.offsetPitch = sum.pitch / n;
+                    state.offsetRoll = sum.roll / n;
+                    state.isCalibrating = false;
+                    state.calibSamples = [];
+                    setCalibrateButtonBusy(false);
+                    saveStorage();
+                    updateCalculations(state.smoothPitch, state.smoothRoll);
+                    showToast(`Punto Zero calibrato su ${n} letture!`);
+                }
+                return;
+            }
+
+            // Raccolta campioni per il blocco misura (la vista resta live durante la raccolta)
+            if (state.freeze.collecting) {
+                state.freeze.samples.push({ p: state.rawPitch, r: state.rawRoll });
+                const left = Math.max(0, FREEZE_MS - (performance.now() - state.freeze.start));
+                if (left === 0) {
+                    finishFreeze();
+                    return;
+                }
+                els.btnFreeze.textContent = `Misuro... ${(left / 1000).toFixed(1)} s`;
+            }
+
+            updateCalculations(state.smoothPitch, state.smoothRoll);
+        }
+
+        /**
+         * Richiede permessi sensori (iOS 13+) e avvia ascolto
+         */
+        async function startSensors() {
+            try {
+                if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+                    const permission = await DeviceOrientationEvent.requestPermission();
+                    if (permission !== 'granted') {
+                        showToast('Permesso sensori negato dal browser');
+                        return;
+                    }
+                }
+
+                state.hasFirstSample = false;
+                window.addEventListener('deviceorientation', handleOrientation, true);
+                state.sensorsActive = true;
+                els.sensorCtaBox.classList.add('hidden');
+                showToast('Sensori smartphone attivi');
+            } catch (err) {
+                console.error(err);
+                showToast('Sensori non disponibili su questo dispositivo');
+            }
+        }
+
+        /**
+         * Riempie la modale impostazioni con i valori correnti
+         */
+        function fillSettingsForm() {
+            els.inputWheelbase.value = state.wheelbase;
+            els.inputTrackFront.value = state.trackFront;
+            els.inputTrackRear.value = state.trackRear;
+            els.toggleThule.checked = state.wedgeEnabled.thule;
+            els.toggleFiamma.checked = state.wedgeEnabled.fiamma;
+        }
+
+        function describeSteps(type) {
+            const T = WEDGE_TYPES[type];
+            return `gradini ${T.steps.map(fmtH).join(' · ')} cm`;
+        }
+
+        // --- Event Listeners ---
+
+        els.btnStartSensors.addEventListener('click', startSensors);
+
+        // Blocca misura / Sblocca
+        els.btnFreeze.addEventListener('click', () => {
+            // Sblocca (o annulla la raccolta in corso)
+            if (state.freeze.active || state.freeze.collecting) {
+                cancelFreeze();
+                refreshView();
+                return;
+            }
+
+            if (state.simMode) {
+                showToast('In simulazione i valori sono già fissi');
+                return;
+            }
+            if (!state.sensorsActive) {
+                showToast('Prima avvia i sensori dello smartphone');
+                return;
+            }
+            if (state.isCalibrating) {
+                showToast('Attendi la fine della calibrazione');
+                return;
+            }
+
+            state.freeze.collecting = true;
+            state.freeze.samples = [];
+            state.freeze.start = performance.now();
+            els.btnFreeze.className = FREEZE_BTN_BUSY;
+            els.btnFreeze.textContent = `Misuro... ${(FREEZE_MS / 1000).toFixed(1)} s`;
+        });
+
+        // Calibra Zero mediato (compensa sporgenza fotocamere e piano non perfetto)
+        els.btnCalibrate.addEventListener('click', () => {
+            if (state.simMode) {
+                state.offsetPitch = Number(els.simPitch.value);
+                state.offsetRoll = Number(els.simRoll.value);
+                updateCalculations(state.offsetPitch, state.offsetRoll);
+                saveStorage();
+                showToast('Punto Zero salvato in memoria!');
+                return;
+            }
+
+            if (!state.sensorsActive) {
+                showToast('Prima avvia i sensori dello smartphone');
+                return;
+            }
+
+            if (state.freeze.active || state.freeze.collecting) {
+                showToast('Sblocca la misura prima di calibrare');
+                return;
+            }
+
+            state.isCalibrating = true;
+            state.calibSamples = [];
+            setCalibrateButtonBusy(true, 'Calibrazione... 0%');
+        });
+
+        // Reset Zero
+        els.btnResetZero.addEventListener('click', () => {
+            state.isCalibrating = false;
+            state.calibSamples = [];
+            setCalibrateButtonBusy(false);
+            state.offsetPitch = 0;
+            state.offsetRoll = 0;
+            saveStorage();
+            refreshView();
+            showToast('Calibrazione azzerata');
+        });
+
+        // Toggle Modalità Simulazione
+        els.toggleSim.addEventListener('change', (e) => {
+            state.simMode = e.target.checked;
+            state.isCalibrating = false;
+            state.calibSamples = [];
+            setCalibrateButtonBusy(false);
+
+            // La simulazione ha priorità: annulla qualsiasi blocco misura
+            cancelFreeze();
+
+            if (state.simMode) {
+                els.simControls.classList.remove('hidden');
+                const p = Number(els.simPitch.value);
+                const r = Number(els.simRoll.value);
+                els.simPitchVal.textContent = `${p >= 0 ? '+' : ''}${p.toFixed(1)}°`;
+                els.simRollVal.textContent = `${r >= 0 ? '+' : ''}${r.toFixed(1)}°`;
+                updateCalculations(p, r);
+            } else {
+                els.simControls.classList.add('hidden');
+                refreshView();
+            }
+        });
+
+        // Slider Simulazione
+        els.simPitch.addEventListener('input', (e) => {
+            const val = Number(e.target.value);
+            els.simPitchVal.textContent = `${val >= 0 ? '+' : ''}${val.toFixed(1)}°`;
+            if (state.simMode) {
+                updateCalculations(val, Number(els.simRoll.value));
+            }
+        });
+
+        els.simRoll.addEventListener('input', (e) => {
+            const val = Number(e.target.value);
+            els.simRollVal.textContent = `${val >= 0 ? '+' : ''}${val.toFixed(1)}°`;
+            if (state.simMode) {
+                updateCalculations(Number(els.simPitch.value), val);
+            }
+        });
+
+        // Modale Impostazioni
+        els.btnSettings.addEventListener('click', () => {
+            fillSettingsForm();
+            els.modalSettings.classList.remove('hidden');
+        });
+
+        els.btnCloseSettings.addEventListener('click', () => {
+            els.modalSettings.classList.add('hidden');
+        });
+
+        els.modalSettings.addEventListener('click', (e) => {
+            if (e.target === els.modalSettings) {
+                els.modalSettings.classList.add('hidden');
+            }
+        });
+
+        els.btnSaveSettings.addEventListener('click', () => {
+            const wb = Number(els.inputWheelbase.value);
+            const trF = Number(els.inputTrackFront.value);
+            const trR = Number(els.inputTrackRear.value);
+
+            if (!wb || wb < 150 || wb > 700 || !trF || trF < 100 || trF > 300 || !trR || trR < 100 || trR > 300) {
+                showToast('Controlla passo e carreggiate (in cm)');
+                return;
+            }
+
+            if (!els.toggleThule.checked && !els.toggleFiamma.checked) {
+                showToast('Abilita almeno una coppia di cunei');
+                return;
+            }
+
+            state.wheelbase = wb;
+            state.trackFront = trF;
+            state.trackRear = trR;
+            state.wedgeEnabled.thule = els.toggleThule.checked;
+            state.wedgeEnabled.fiamma = els.toggleFiamma.checked;
+            WHEEL_KEYS.forEach(w => { state.prevPick[w] = 'none'; });
+
+            saveStorage();
+            updateHeaderSubtitle();
+            els.modalSettings.classList.add('hidden');
+            refreshView();
+            showToast('Impostazioni salvate!');
+        });
+
+        // Inizializzazione all'avvio
+        loadStorage();
+        els.descThule.textContent = describeSteps('thule');
+        els.descFiamma.textContent = describeSteps('fiamma');
+        updateHeaderSubtitle();
+        updateCalculations(state.offsetPitch, state.offsetRoll);
+    </script>
+</body>
+</html>

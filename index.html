@@ -66,7 +66,7 @@
                     <span class="inline-block w-2.5 h-2.5 rounded-full bg-sky-400"></span>
                     Camper Leveler
                 </h1>
-                <p id="header-subtitle" class="text-xs text-slate-400">Cunei: Thule ×2 · Fiamma ×2</p>
+                <p id="header-subtitle" class="text-xs text-slate-400">Disponibili: Cunei BLU ×2 · Fiamma ×2</p>
             </div>
             <button id="btn-settings" class="p-2.5 rounded-xl bg-slate-800/90 border border-slate-700/70 text-slate-300 active:scale-95 transition" aria-label="Impostazioni veicolo e cunei">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -331,12 +331,12 @@
 
                 <div class="flex items-center justify-between gap-3 rounded-2xl bg-slate-950/80 border border-slate-800 px-3.5 py-3">
                     <div>
-                        <div class="text-sm font-bold text-amber-300">Coppia Thule <span class="text-slate-400 font-medium">(2 cunei)</span></div>
-                        <div id="desc-thule" class="text-[11px] text-slate-400 mt-0.5 font-mono"></div>
+                        <div class="text-sm font-bold text-blue-300">Coppia Cunei BLU <span class="text-slate-400 font-medium">(2 cunei)</span></div>
+                        <div id="desc-blu" class="text-[11px] text-slate-400 mt-0.5 font-mono"></div>
                     </div>
                     <label class="relative inline-flex items-center cursor-pointer flex-shrink-0">
-                        <input type="checkbox" id="toggle-thule" class="sr-only peer" checked>
-                        <div class="w-9 h-5 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-amber-500"></div>
+                        <input type="checkbox" id="toggle-blu" class="sr-only peer" checked>
+                        <div class="w-9 h-5 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-500"></div>
                     </label>
                 </div>
 
@@ -371,15 +371,15 @@
          * Ogni cuneo ha più gradini: "steps" sono le altezze in cm di ciascun gradino.
          */
         const WEDGE_TYPES = {
-            thule: {
-                label: 'Thule',
-                steps: [4.4, 7.8, 11.2],
+            blu: {
+                label: 'Cunei BLU',
+                steps: [4.7, 10],
                 count: 2,
-                bias: 0,       // a parità di risultato preferisce Thule
-                chip: 'bg-amber-500/20 text-amber-300',
-                border: 'border-amber-500/50',
-                dot: 'bg-amber-400',
-                text: 'text-amber-300'
+                bias: 0,       // a parità di risultato preferisce i cunei BLU
+                chip: 'bg-blue-500/20 text-blue-300',
+                border: 'border-blue-500/50',
+                dot: 'bg-blue-400',
+                text: 'text-blue-300'
             },
             fiamma: {
                 label: 'Fiamma',
@@ -401,7 +401,7 @@
             wheelbase: 375,         // Passo in cm
             trackFront: 175,        // Carreggiata anteriore in cm
             trackRear: 175,         // Carreggiata posteriore in cm
-            wedgeEnabled: { thule: true, fiamma: true }, // Coppie di cunei abilitate
+            wedgeEnabled: { blu: true, fiamma: true }, // Coppie di cunei abilitate
             prevPick: { fl: 'none', fr: 'none', rl: 'none', rr: 'none' }, // Ultima scelta per isteresi
             offsetPitch: 0,         // Offset calibrazione beccheggio (gradi)
             offsetRoll: 0,          // Offset calibrazione rollio (gradi)
@@ -467,9 +467,9 @@
             inputWheelbase: document.getElementById('input-wheelbase'),
             inputTrackFront: document.getElementById('input-track-front'),
             inputTrackRear: document.getElementById('input-track-rear'),
-            toggleThule: document.getElementById('toggle-thule'),
+            toggleBlu: document.getElementById('toggle-blu'),
             toggleFiamma: document.getElementById('toggle-fiamma'),
-            descThule: document.getElementById('desc-thule'),
+            descBlu: document.getElementById('desc-blu'),
             descFiamma: document.getElementById('desc-fiamma'),
             toast: document.getElementById('toast')
         };
@@ -556,7 +556,7 @@
                 .filter(k => state.wedgeEnabled[k])
                 .map(k => `${WEDGE_TYPES[k].label} ×${WEDGE_TYPES[k].count}`);
             els.headerSubtitle.textContent = active.length
-                ? `Cunei: ${active.join(' · ')}`
+                ? `Disponibili: ${active.join(' · ')}`
                 : 'Nessun cuneo abilitato';
         }
 
@@ -578,6 +578,10 @@
                     if (typeof saved.offsetPitch === 'number') state.offsetPitch = saved.offsetPitch;
                     if (typeof saved.offsetRoll === 'number') state.offsetRoll = saved.offsetRoll;
                     if (saved.wedgeEnabled) {
+                        // Compatibilità: la coppia "thule" salvata in precedenza diventa "blu"
+                        if (typeof saved.wedgeEnabled.blu !== 'boolean' && typeof saved.wedgeEnabled.thule === 'boolean') {
+                            saved.wedgeEnabled.blu = saved.wedgeEnabled.thule;
+                        }
                         WEDGE_KEYS.forEach(k => {
                             if (typeof saved.wedgeEnabled[k] === 'boolean') state.wedgeEnabled[k] = saved.wedgeEnabled[k];
                         });
@@ -1073,7 +1077,7 @@
             els.inputWheelbase.value = state.wheelbase;
             els.inputTrackFront.value = state.trackFront;
             els.inputTrackRear.value = state.trackRear;
-            els.toggleThule.checked = state.wedgeEnabled.thule;
+            els.toggleBlu.checked = state.wedgeEnabled.blu;
             els.toggleFiamma.checked = state.wedgeEnabled.fiamma;
         }
 
@@ -1219,7 +1223,7 @@
                 return;
             }
 
-            if (!els.toggleThule.checked && !els.toggleFiamma.checked) {
+            if (!els.toggleBlu.checked && !els.toggleFiamma.checked) {
                 showToast('Abilita almeno una coppia di cunei');
                 return;
             }
@@ -1227,7 +1231,7 @@
             state.wheelbase = wb;
             state.trackFront = trF;
             state.trackRear = trR;
-            state.wedgeEnabled.thule = els.toggleThule.checked;
+            state.wedgeEnabled.blu = els.toggleBlu.checked;
             state.wedgeEnabled.fiamma = els.toggleFiamma.checked;
             WHEEL_KEYS.forEach(w => { state.prevPick[w] = 'none'; });
 
@@ -1240,7 +1244,7 @@
 
         // Inizializzazione all'avvio
         loadStorage();
-        els.descThule.textContent = describeSteps('thule');
+        els.descBlu.textContent = describeSteps('blu');
         els.descFiamma.textContent = describeSteps('fiamma');
         updateHeaderSubtitle();
         updateCalculations(state.offsetPitch, state.offsetRoll);
